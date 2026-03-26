@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>명지 패스트오더 - 가타쯔무리</title>
+</head>
+<body>
+
+  <select id="main-menu">
+    <option value="">-- 선택 --</option>
+    <option value="가케우동">가케우동</option>
+    <option value="붓가케우동">붓가케우동</option>
+    <option value="카마타마우동">카마타마우동</option>
+    <option value="유자우동">유자우동</option>
+  </select>
+
+  <div id="toppings-container"></div>
+
+  <script>
+    const mainMenu = document.getElementById("main-menu");
+    const toppingsContainer = document.getElementById("toppings-container");
+
+    const toppingData = {
+      가케우동: ["양념 추가", "반반치킨", "치즈볼"],
+      붓가케우동: ["페퍼로니", "불고기", "콘치즈"],
+      카마타마우동: ["치즈 추가", "베이컨", "아보카도"],
+      유자우동: ["치즈 추가", "베이컨", "아보카도"]
+    };
+
+    mainMenu.addEventListener("change", () => {
+      const key = mainMenu.value;
+      toppingsContainer.innerHTML = "";
+
+      if (!key || !toppingData[key]) return;
+
+      const title = document.createElement("p");
+      title.textContent = "토핑 선택 (여러 개 가능)";
+      toppingsContainer.appendChild(title);
+
+      toppingData[key].forEach((topping) => {
+        const label = document.createElement("label");
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.value = topping;
+        checkbox.name = "topping";
+
+        label.appendChild(checkbox);
+        label.append(" " + topping);
+        toppingsContainer.appendChild(label);
+        toppingsContainer.appendChild(document.createElement("br"));
+      });
+    });
+  </script>
+</body>
+</html>
